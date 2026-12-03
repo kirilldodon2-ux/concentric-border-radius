@@ -35,13 +35,15 @@ Avoid equal circular radii across a nonzero inset. Derive values from the actual
 
 In Tailwind, use the project's actual scale and border width. One static arbitrary-value example for Tailwind 3 and 4 is `[--r:12px] [--p:8px] [--bw:1px] p-[var(--p)] border-[length:var(--bw)] rounded-[calc(var(--r)+var(--p)+var(--bw))]` on the shell and `rounded-[var(--r)]` on the child. Keep class strings statically discoverable.
 
+For asymmetric corners, pair logical padding with `border-start-start-radius`, `border-start-end-radius`, `border-end-start-radius`, and `border-end-end-radius`. The first position is block, the second inline. See the [RTL example](assets/corner-checks.md#logical-corners).
+
 ## When the simple rule needs adjustment
 
 - **Unequal insets:** Prefer equal padding at the paired corner. If the layout must stay asymmetric, derive the horizontal and vertical radii separately from the adjacent side insets. Elliptical arcs can share a center while the curve-to-curve distance varies. Inspect the result on both axes.
 - **Pills:** A pair of fully rounded horizontal capsules shares cap centers when the child is uniformly inset on all sides and both shapes are at least as wide as they are tall. Check asymmetric padding, fixed sizes and vertical capsules individually.
 - **Collapsed radius:** If the inner radius reaches zero, first try a larger shell radius or a smaller inset. If a soft inner corner is intentional despite a fixed shell and inset, choose a small optical radius and check it in context.
 - **Percentages and short boxes:** CSS may scale down corner radii when their sums exceed a side. Check narrow widths and short control heights before treating declared radii as the painted geometry.
-- **Squircles and continuous corners:** Use the circular result as a starting point. Verify the actual painted curves and treat optical tweaks as component-specific.
+- **Squircles and continuous corners:** Start with the circular result. Use CSS `corner-shape: squircle` or `superellipse(…)` where supported, keep `border-radius` as fallback, and check the painted curve. [Browser support](assets/corner-checks.md#native-corner-shapes)
 
 ## Place text inside the rounded surface
 
@@ -53,6 +55,8 @@ Treat the inset between shapes and the padding around text as separate decisions
 - **Long and translated labels:** Let content wrap or the frame grow. Keep multiline copy start-aligned and preserve line height. Test the tightest supported width, longest expected label, and larger text or browser zoom. Check focus outlines and descenders wherever an edge clips.
 
 ## Verify the result
+
+Run the read-only [browser audit](assets/check-corners.js) to flag candidate mismatches between adjacent corners. Use the [audit instructions](assets/corner-checks.md#browser-audit) to scope and interpret the results.
 
 Check the normal and tightest sizes, including responsive padding changes. Compare the gap on both straight edges and around the arc. On media, glass, or dark surfaces, inspect clipping and antialiasing at the actual component scale. Keep established tokens and unrelated layout intact.
 

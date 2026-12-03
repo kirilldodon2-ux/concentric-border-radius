@@ -31,6 +31,10 @@ SwiftUI exposes a [concentric corner style](https://developer.apple.com/document
 
 [Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Adjust the frame size, outer radius, padding, and border. The corner diagrams show how the gap changes along the straight edge and around the arc. Turn on **Show text layout** to type your own heading, body copy, and action label. Both cards update as you type. Adjust **Text padding** to compare the actual inset with the geometric minimum. The demo has no dependencies or build step.
 
+## Review a component
+
+Run the [read-only browser audit](assets/corner-checks.md#browser-audit) or try the [four evaluation prompts](assets/evals.md). The [logical corners example](assets/corner-checks.md#logical-corners) shows how the larger corners mirror in RTL.
+
 ## Install
 
 Copy this whole folder to the skills directory configured in your agent. The folder name is `concentric-border-radius`. Use the client's repository or user scope according to where you want it available. Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot and Windsurf may differ in discovery path and version support. The skill uses the [Agent Skills format](https://agentskills.io/specification).

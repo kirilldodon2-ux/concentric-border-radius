@@ -27,6 +27,10 @@ Aliniază titlul, descrierea și acțiunea la aceeași margine. Stabilește sepa
 
 În demonstrație poți modifica dimensiunile cadrului, raza, spațierea și chenarul. Activează **Show text layout** și introdu propriul titlu, text și etichetă pentru acțiune. Ambele carduri se actualizează pe măsură ce scrii. Reglează spațiul textului cu **Text padding**. Sub fiecare exemplu vezi dacă textul are suficient spațiu în apropierea colțului. Pentru utilizare offline, deschide `demo.html` din folderul descărcat.
 
+## Verificarea unei componente
+
+Rulează [verificarea în browser](assets/corner-checks.md#browser-audit) sau încearcă una dintre [cele patru sarcini de evaluare](assets/evals.md). [Exemplul cu proprietăți logice](assets/corner-checks.md#logical-corners) arată cum se inversează colțurile în RTL.
+
 ## Instalare
 
 Copiază folderul `concentric-border-radius` în directorul de skilluri al agentului tău. Calea depinde de client și de locul în care vrei să fie disponibil skillul. [Formatul Agent Skills](https://agentskills.io/specification)
