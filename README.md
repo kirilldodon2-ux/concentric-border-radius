@@ -19,6 +19,12 @@ R_inner = max(0, R_outer − padding − border)
 
 Choose the inner radius first when it is a component token, then add the padding and border to derive the shell. Repeat per level. A control at 8 px inside an 8 px padded, 1 px bordered panel gives a 17 px panel. A shell with 12 px padding and a 1 px border around that panel gives a 30 px shell.
 
+## Text inside the frame
+
+Use one logical alignment rail for headings, copy, and actions. Set text padding independently of the inset between surfaces. Check long copy, RTL layouts, and large corners. The [skill](SKILL.md#place-text-inside-the-rounded-surface) includes a geometric clearance check for circular corners.
+
+SwiftUI exposes a [concentric corner style](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric) that uses the same inset principle.
+
 ## Try it
 
 [Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Adjust the frame size, outer radius, padding, and border. The corner diagrams show how the gap changes along the straight edge and around the arc. The demo has no dependencies or build step.

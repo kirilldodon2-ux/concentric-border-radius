@@ -1,6 +1,6 @@
 ---
 name: concentric-border-radius
-description: Derive and review concentric CSS border radii for tightly nested rounded UI. Use when building or refactoring rounded shells and inset children in CSS, Tailwind, React, Vue, or Astro, especially cards, dialogs, media frames, inputs, and segmented controls.
+description: Derive concentric border radii and place text inside rounded UI surfaces. Use when building or reviewing nested corners, or when aligning titles, copy, labels, and actions in rounded CSS, Tailwind, React, Vue, or Astro components.
 ---
 
 # Concentric Border Radius
@@ -43,8 +43,19 @@ In Tailwind, use the project's actual scale and border width. One static arbitra
 - **Percentages and short boxes:** CSS may scale down corner radii when their sums exceed a side. Check narrow widths and short control heights before treating declared radii as the painted geometry.
 - **Squircles and continuous corners:** Use the circular result as a starting point. Verify the actual painted curves and treat optical tweaks as component-specific.
 
+## Place text inside the rounded surface
+
+Treat the inset between shapes and the padding around text as separate decisions. Use the existing spacing tokens for the text. If the surface has its own border, measure text padding from the inner border edge.
+
+- **Cards and dialogs:** Align standalone headings, supporting copy, and footer actions to the same logical inline rail. Full-bleed media can sit on the frame edge while text below returns to that rail. Use logical padding and alignment so the rail mirrors in RTL. Keep the heading-to-body gap independent of the padding to the shell.
+- **Buttons and segmented controls:** Center short, equal-weight labels in the available content box. For an icon with a label, align and space them as one group. For inputs or left-aligned menu items, keep a consistent text rail and reserve space for trailing icons or actions.
+- **Text near a large corner:** Check that the first or last line box and any leading icon clear the curved edge. For a circular corner with equal block and inline insets, the diagonal reaches the arc at about `0.293 × R` from each side. Here `R` is the painted radius at the edge facing the text. This is a geometric lower bound. Choose a spacing token with extra breathing room. For example, a 32 px inner corner needs about 9.4 px along each axis for the inscribed rectangle. A 16 px token gives it room. With unequal insets or continuous curves, check the painted shape directly.
+- **Long and translated labels:** Let content wrap or the frame grow. Keep multiline copy start-aligned and preserve line height. Test the tightest supported width, longest expected label, and larger text or browser zoom. Check focus outlines and descenders wherever an edge clips.
+
 ## Verify the result
 
 Check the normal and tightest sizes, including responsive padding changes. Compare the gap on both straight edges and around the arc. On media, glass, or dark surfaces, inspect clipping and antialiasing at the actual component scale. Keep established tokens and unrelated layout intact.
+
+SwiftUI’s [concentric corner style](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric) applies the same inset principle to supported container shapes. In native code, prefer resolving the shape from the container rather than transferring web pixel values. Continuous corner profiles can differ from CSS circular arcs.
 
 For a visual reference, see the [corner diagram](assets/corner-geometry.svg) and [interactive comparison](demo.html).
