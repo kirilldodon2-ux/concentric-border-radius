@@ -4,11 +4,11 @@
 
 Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
+**[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Read the skill](SKILL.md) · [Inspect the geometry](assets/corner-geometry.svg)
+
 ![Concentric Border Radius. Three rounded glass and ceramic plates float in a warm-white studio.](assets/prism-cover.jpg)
 
 ![Side-by-side corner geometry. Equal radii move the child’s center inward. A child radius reduced by the inset shares the shell’s center.](assets/corner-geometry.svg)
-
-[Read the skill](SKILL.md) · [Open the demo source](demo.html) · [Inspect the geometry](assets/corner-geometry.svg)
 
 A 48 px shell with 14 px of padding and a 2 px border needs a 32 px inner radius. Subtract the entire 16 px inset so the arcs share a center.
 
@@ -21,7 +21,7 @@ Choose the inner radius first when it is a component token, then add the padding
 
 ## Try it
 
-Open [demo.html](demo.html) in a browser from a local checkout, or serve this folder as static files. Move the padding and border sliders to compare a reused radius with a derived one. The demo has no dependencies or build step.
+[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Move the padding and border sliders to compare a reused radius with a derived one. The demo has no dependencies or build step.
 
 ## Install
 
