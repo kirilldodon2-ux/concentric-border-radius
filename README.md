@@ -1,0 +1,43 @@
+# Concentric Border Radius
+
+**An Agent Skill for rounded surfaces that fit together.**
+
+Career Lab / Project.one / [dodon.one](https://dodon.one/)
+
+![Concentric Border Radius. Three rounded glass and ceramic plates float in a warm-white studio.](assets/prism-cover.jpg)
+
+![Side-by-side corner geometry. Equal radii move the child’s center inward. A child radius reduced by the inset shares the shell’s center.](assets/corner-geometry.svg)
+
+[Read the skill](SKILL.md) · [Open the demo source](demo.html) · [Inspect the geometry](assets/corner-geometry.svg)
+
+A 48 px shell with 14 px of padding and a 2 px border needs a 32 px inner radius. Subtract the entire 16 px inset so the arcs share a center.
+
+```text
+R_inner = max(0, R_outer − padding − border)
+48px − 14px − 2px = 32px
+```
+
+Choose the inner radius first when it is a component token, then add the padding and border to derive the shell. Repeat per level. A control at 8 px inside an 8 px padded, 1 px bordered panel gives a 17 px panel. A shell with 12 px padding and a 1 px border around that panel gives a 30 px shell.
+
+## Try it
+
+Open [demo.html](demo.html) in a browser from a local checkout, or serve this folder as static files. Move the padding and border sliders to compare a reused radius with a derived one. The demo has no dependencies or build step.
+
+## Install
+
+Copy this whole folder to the skills directory configured in your agent. The folder name is `concentric-border-radius`. Use the client's repository or user scope according to where you want it available. Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot and Windsurf may differ in discovery path and version support. The skill uses the [Agent Skills format](https://agentskills.io/specification).
+
+For a repository with the canonical copy in `.agents/skills/` and a Claude client that reads `.claude/skills/`, run from the repository root:
+
+```sh
+mkdir -p .claude/skills
+ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-border-radius
+```
+
+For project rules in `AGENTS.md` or `CLAUDE.md`:
+
+> Use the concentric-border-radius skill when styling or reviewing tightly nested rounded surfaces. For uniform insets, derive the inner radius from the outer radius, padding, and parent border width.
+
+## References
+
+[CSS corner shaping and overlap rules](https://www.w3.org/TR/css-backgrounds-3/#corner-shaping) · [Tailwind border-radius utilities](https://tailwindcss.com/docs/border-radius)

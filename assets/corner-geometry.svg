@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" role="img" aria-labelledby="title desc">
+  <title id="title">Same inset, different corner geometry</title>
+  <desc id="desc">The left study reuses the 48 pixel radius, creating two centers. The right study subtracts the 16 pixel inset, creating one center and a uniform gap.</desc>
+  <rect width="1000" height="465" fill="#121919"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="44" y="46" fill="#b9cbc2" font-size="17">dodon.one / UI studies</text>
+    <text x="44" y="106" fill="#f3f6ed" font-size="50" font-weight="700" letter-spacing="-2">Same inset. Different geometry.</text>
+    <path d="M500 143v259" stroke="#51645d"/>
+    <text x="44" y="174" fill="#ffc0ad" font-size="25" font-weight="700">Same radius</text>
+    <text x="544" y="174" fill="#bafcdb" font-size="25" font-weight="700">Shared center</text>
+    <text x="44" y="203" fill="#b9cbc2" font-size="16">Outer 48 px / inner 48 px</text>
+    <text x="544" y="203" fill="#b9cbc2" font-size="16">Outer 48 px / inner 32 px</text>
+    <g transform="translate(52 232)" fill="none">
+      <path d="M0 170V96A96 96 0 0 1 96 0H376" stroke="#b9cbc2" stroke-width="2"/>
+      <path d="M32 170V128A96 96 0 0 1 128 32H376" stroke="#ffc0ad" stroke-width="3"/>
+      <path d="M96 96 28 28M128 128 60 60M96 96l32 32" stroke="#ffc0ad" stroke-dasharray="4 5"/>
+      <circle cx="96" cy="96" r="5" fill="#f3f6ed"/><circle cx="128" cy="128" r="5" fill="#ffc0ad"/>
+    </g>
+    <g transform="translate(552 232)" fill="none">
+      <path d="M0 170V96A96 96 0 0 1 96 0H376" stroke="#b9cbc2" stroke-width="2"/>
+      <path d="M32 170V96A64 64 0 0 1 96 32H376" stroke="#bafcdb" stroke-width="3"/>
+      <path d="M96 96 28 28M96 96V0" stroke="#bafcdb" stroke-dasharray="4 5"/>
+      <circle cx="96" cy="96" r="6" fill="#bafcdb"/>
+    </g>
+    <text x="44" y="435" fill="#b9cbc2" font-size="16">The diagonal gap widens.</text>
+    <text x="544" y="435" fill="#b9cbc2" font-size="16">The arc and straight edges keep a 16 px gap.</text>
+  </g>
+</svg>

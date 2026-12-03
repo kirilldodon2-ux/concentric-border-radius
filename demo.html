@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concentric Border Radius · dodon.one</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #121919; color: #f3f6ed; }
+  * { box-sizing: border-box; }
+  body { max-width: 62rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+  a { color: #bafcdb; }
+  h1 { font-size: clamp(2.4rem, 8vw, 5.4rem); line-height: .96; letter-spacing: -.075em; margin: 2rem 0 1rem; }
+  p { color: #b9cbc2; line-height: 1.55; }
+  .controls, .studies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
+  .controls { margin-block: 2rem; }
+  label { display: grid; gap: .55rem; }
+  input { width: 100%; margin: 0; accent-color: #bafcdb; }
+  figure { margin: 0; min-width: 0; }
+  .shell { --outer: 48px; --pad: 14px; --bw: 2px; padding: var(--pad); border: var(--bw) solid #93a69c; border-radius: var(--outer); background: #293d37; }
+  .surface { display: grid; min-height: 132px; place-content: center; border-radius: var(--outer); background: #ffc0ad; color: #2b1915; font: 700 1.65rem ui-monospace, monospace; }
+  .derived .surface { border-radius: max(0px, calc(var(--outer) - var(--pad) - var(--bw))); background: #bafcdb; color: #113028; }
+  figcaption { margin-top: .7rem; font-weight: 650; }
+  output { display: block; margin-top: 1.5rem; color: #bafcdb; font-family: ui-monospace, monospace; }
+</style>
+<main>
+  <a href="https://dodon.one/">dodon.one</a>
+  <h1>Concentric<br>border radius</h1>
+  <p>Move the sliders to see how the inset changes the inner corner.</p>
+  <div class="controls">
+    <label for="padding">Padding <span id="padding-value">14 px</span><input id="padding" type="range" min="0" max="40" value="14"></label>
+    <label for="border">Border <span id="border-value">2 px</span><input id="border" type="range" min="0" max="8" value="2"></label>
+  </div>
+  <div class="studies">
+    <figure>
+      <div class="shell"><div class="surface">48 px</div></div>
+      <figcaption>Same radius</figcaption>
+    </figure>
+    <figure class="derived">
+      <div class="shell"><div class="surface" id="inner">32 px</div></div>
+      <figcaption>Derived radius</figcaption>
+    </figure>
+  </div>
+  <output for="padding border" id="equation">48 − 14 − 2 = 32 px</output>
+</main>
+<script>
+  const padding = document.querySelector('#padding');
+  const border = document.querySelector('#border');
+  const shells = document.querySelectorAll('.shell');
+  const computedOuter = parseFloat(getComputedStyle(shells[0]).getPropertyValue('--outer'));
+
+  function update() {
+    const p = padding.valueAsNumber;
+    const b = border.valueAsNumber;
+    const inner = Math.max(0, computedOuter - p - b);
+    for (const shell of shells) {
+      shell.style.setProperty('--pad', p + 'px');
+      shell.style.setProperty('--bw', b + 'px');
+    }
+    const label = inner + ' px';
+    document.querySelector('#padding-value').textContent = p + ' px';
+    document.querySelector('#border-value').textContent = b + ' px';
+    document.querySelector('#inner').textContent = label;
+    const subtraction = computedOuter + ' − ' + p + ' − ' + b;
+    document.querySelector('#equation').textContent = (computedOuter - p - b < 0 ? 'max(0, ' + subtraction + ')' : subtraction) + ' = ' + label;
+  }
+
+  padding.addEventListener('input', update);
+  border.addEventListener('input', update);
+</script>
+</html>
