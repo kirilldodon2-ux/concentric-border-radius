@@ -26,6 +26,17 @@
   .stage { display: grid; place-items: center; min-height: 17.5rem; padding: .8rem; border: 1px solid var(--line); background: linear-gradient(153deg, #f8f6f1, #eeebe3); }
   .shell { --outer: 48px; --pad: 14px; --bw: 2px; --width: 350px; --height: 144px; display: grid; width: min(100%, var(--width)); height: var(--height); padding: var(--pad); border: var(--bw) solid #a7a198; border-radius: var(--outer); background: #e3ded3; box-shadow: 0 2px #bdb6a9, 0 19px 24px -11px #45352555; transform: translateY(-4px); }
   .surface { display: grid; min-width: 0; min-height: 0; place-content: center; border-radius: var(--outer); background: linear-gradient(150deg, #fffdfa, #eeeae2); box-shadow: inset 0 0 0 1px #999082; font: 550 1.45rem ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+  .toggle { display: flex; justify-content: flex-start; align-items: center; gap: .55rem; }
+  .toggle input { width: auto; min-height: 0; }
+  .sample-copy { min-width: 0; overflow-wrap: anywhere; }
+  .sample-copy h2 { font-size: 1.05rem; line-height: 1.2; margin: 0; }
+  .sample-copy p { margin: .35rem 0 .7rem; font-size: .85rem; line-height: 1.4; }
+  .sample-copy a { display: inline-block; font-size: .8rem; font-weight: 650; color: var(--ink); }
+  [data-copy] .shell { height: auto; min-height: var(--height); }
+  [data-copy] .surface { display: block; min-height: 0; padding: var(--content-pad); font-family: inherit; }
+  .clearance { margin: 0; padding-block: .45rem; color: var(--muted); font: 500 .78rem ui-monospace, monospace; }
+  .clearance[data-tight] { color: var(--ink); }
   .derived .surface { border-radius: max(0px, calc(var(--outer) - var(--pad) - var(--bw))); }
   figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; align-items: baseline; padding: .8rem 0 .7rem; font-size: .97rem; font-weight: 680; }
   .label-data { color: var(--muted); }
@@ -65,10 +76,12 @@
     <label for="outer">Outer radius <span id="outer-value">48 px</span><input id="outer" type="range" min="0" max="72" value="48"></label>
     <label for="padding">Padding <span id="padding-value">14 px</span><input id="padding" type="range" min="0" max="40" value="14"></label>
     <label for="border">Border <span id="border-value">2 px</span><input id="border" type="range" min="0" max="8" value="2"></label>
+    <label class="toggle"><input id="show-copy" type="checkbox"> Show text layout</label>
+    <label for="content-pad" id="copy-control" hidden>Text padding <span id="content-pad-value">20 px</span><input id="content-pad" type="range" min="0" max="36" value="20"></label>
   </div>
   <div class="studies">
     <figure>
-      <div class="stage"><div class="shell"><div class="surface">48 px</div></div></div>
+      <div class="stage"><div class="shell"><div class="surface"><span class="radius-value">48 px</span><div class="sample-copy" hidden><h2>Studio notes</h2><p>A shorter path from sketch to prototype.</p><a href="https://github.com/kirilldodon2-ux/concentric-border-radius/blob/main/SKILL.md#place-text-inside-the-rounded-surface">Read the guide</a></div></div></div></div>
       <figcaption>Same radius <span class="label-data">350 × 144 px</span></figcaption>
       <div class="detail">
         <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
@@ -80,9 +93,10 @@
         </svg>
         <span class="corner-note"></span>
       </div>
+      <p class="clearance" hidden></p>
     </figure>
     <figure class="derived">
-      <div class="stage"><div class="shell"><div class="surface" id="inner">32 px</div></div></div>
+      <div class="stage"><div class="shell"><div class="surface" id="inner"><span class="radius-value">32 px</span><div class="sample-copy" hidden><h2>Studio notes</h2><p>A shorter path from sketch to prototype.</p><a href="https://github.com/kirilldodon2-ux/concentric-border-radius/blob/main/SKILL.md#place-text-inside-the-rounded-surface">Read the guide</a></div></div></div></div>
       <figcaption>Derived radius <span class="label-data">350 × 144 px</span></figcaption>
       <div class="detail">
         <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
@@ -94,6 +108,7 @@
         </svg>
         <span class="corner-note"></span>
       </div>
+      <p class="clearance" hidden></p>
     </figure>
   </div>
   <output class="equation" for="padding border" id="equation">48 − 14 − 2 = 32 px</output>
@@ -106,7 +121,13 @@
   const border = document.querySelector('#border');
   const shells = document.querySelectorAll('.shell');
   const labels = document.querySelectorAll('.label-data');
-  const surfaces = document.querySelectorAll('.surface');
+  const studies = document.querySelector('.studies');
+  const radiusLabels = document.querySelectorAll('.radius-value');
+  const samples = document.querySelectorAll('.sample-copy');
+  const clearanceLabels = document.querySelectorAll('.clearance');
+  const showCopy = document.querySelector('#show-copy');
+  const copyPadding = document.querySelector('#content-pad');
+  const copyControl = document.querySelector('#copy-control');
   const corners = [...document.querySelectorAll('.detail')].map(detail => ({
     outerArc: detail.querySelector('.outer-arc'),
     innerArc: detail.querySelector('.inner-arc'),
@@ -127,6 +148,16 @@
     const b = border.valueAsNumber;
     const inset = p + b;
     const inner = Math.max(0, outer - inset);
+    const copyInset = copyPadding.valueAsNumber;
+    studies.toggleAttribute('data-copy', showCopy.checked);
+    studies.style.setProperty('--content-pad', copyInset + 'px');
+    copyControl.hidden = !showCopy.checked;
+    document.querySelector('#content-pad-value').textContent = copyInset + ' px';
+    samples.forEach((sample, index) => {
+      sample.hidden = !showCopy.checked;
+      radiusLabels[index].hidden = showCopy.checked;
+      clearanceLabels[index].hidden = !showCopy.checked;
+    });
     for (const shell of shells) {
       shell.style.setProperty('--width', w + 'px');
       shell.style.setProperty('--height', h + 'px');
@@ -150,7 +181,14 @@
       const paintedOuter = Math.min(outer, halfSide);
       const paintedInner = Math.min(radius, Math.max(0, halfSide - inset));
       labels[index].textContent = Math.round(actualWidth) + ' × ' + Math.round(actualHeight) + ' px';
-      surfaces[index].textContent = (Math.round(paintedInner * 10) / 10) + ' px';
+      radiusLabels[index].textContent = (Math.round(paintedInner * 10) / 10) + ' px';
+      if (showCopy.checked) {
+        const clearance = clearanceLabels[index];
+        const minimum = paintedInner * diagonalOffset;
+        const tight = copyInset < minimum;
+        clearance.toggleAttribute('data-tight', tight);
+        clearance.textContent = copyInset + ' px text padding · ' + (Math.ceil(minimum * 10) / 10) + ' px geometric minimum' + (tight ? ' · enters the corner' : '');
+      }
       const start = paintedOuter * diagonalOffset;
       const end = inset + paintedInner * diagonalOffset;
       corner.outerArc.setAttribute('d', arc(0, paintedOuter));
@@ -161,9 +199,10 @@
     });
   }
 
-  for (const control of [width, height, outerRadius, padding, border]) {
+  for (const control of [width, height, outerRadius, padding, border, showCopy, copyPadding]) {
     control.addEventListener('input', update);
   }
   window.addEventListener('resize', update);
+  showCopy.checked = new URLSearchParams(location.search).get('text') === '1';
   update();
 </script>

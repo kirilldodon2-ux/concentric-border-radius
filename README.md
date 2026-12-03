@@ -1,5 +1,7 @@
 # Concentric Border Radius
 
+**English** · [Русский](README.ru.md) · [Română](README.ro.md)
+
 **An Agent Skill for rounded surfaces that fit together.**
 
 Career Lab / Project.one / [dodon.one](https://dodon.one/)
@@ -27,7 +29,7 @@ SwiftUI exposes a [concentric corner style](https://developer.apple.com/document
 
 ## Try it
 
-[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Adjust the frame size, outer radius, padding, and border. The corner diagrams show how the gap changes along the straight edge and around the arc. The demo has no dependencies or build step.
+[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Adjust the frame size, outer radius, padding, and border. The corner diagrams show how the gap changes along the straight edge and around the arc. Turn on **Show text layout** to place a heading, body copy, and an action on a shared alignment rail. Adjust **Text padding** to compare the actual inset with the geometric minimum. The demo has no dependencies or build step.
 
 ## Install
 
