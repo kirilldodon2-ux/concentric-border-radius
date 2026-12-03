@@ -4,66 +4,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concentric Border Radius · dodon.one</title>
 <style>
-  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #121919; color: #f3f6ed; }
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #24211e; background: #f7f5f0; --line: #c9c4ba; --ink: #a13217; --muted: #59534d; }
   * { box-sizing: border-box; }
-  body { max-width: 62rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
-  a { color: #bafcdb; }
-  h1 { font-size: clamp(2.4rem, 8vw, 5.4rem); line-height: .96; letter-spacing: -.075em; margin: 2rem 0 1rem; }
-  p { color: #b9cbc2; line-height: 1.55; }
-  .controls, .studies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; }
-  .controls { margin-block: 2rem; }
-  label { display: grid; gap: .55rem; }
-  input { width: 100%; margin: 0; accent-color: #bafcdb; }
+  body { margin: 0; background: radial-gradient(ellipse at 82% 24%, #fffdf9, transparent 56%); }
+  main { max-width: 77rem; margin: auto; padding: 1.8rem clamp(1.2rem, 5vw, 4rem) 3rem; }
+  a { color: inherit; text-underline-offset: .23em; }
+  header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding-bottom: .95rem; border-bottom: 1px solid var(--line); }
+  .brand { font-size: 1.1rem; font-weight: 730; letter-spacing: -.025em; }
+  .skill, .equation, .label-data, .corner-note, label span { font: 500 .83rem ui-monospace, monospace; }
+  .intro { padding-block: clamp(1.65rem, 5vw, 3.5rem) 1.5rem; }
+  h1 { font-size: clamp(2.6rem, 6.7vw, 6rem); font-weight: 780; letter-spacing: -.045em; line-height: .96; margin: 0; }
+  p { color: var(--muted); line-height: 1.55; }
+  .intro p { margin: .85rem 0 0; }
+  .controls, .studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 3vw, 2rem); }
+  .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 54rem; gap: .6rem 1.4rem; margin-block: 0 1.65rem; }
+  label { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: .3rem .6rem; font-size: .88rem; font-weight: 650; }
+  label span { color: var(--ink); }
+  input { grid-column: 1 / -1; width: 100%; min-height: 26px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   figure { margin: 0; min-width: 0; }
-  .shell { --outer: 48px; --pad: 14px; --bw: 2px; padding: var(--pad); border: var(--bw) solid #93a69c; border-radius: var(--outer); background: #293d37; }
-  .surface { display: grid; min-height: 132px; place-content: center; border-radius: var(--outer); background: #ffc0ad; color: #2b1915; font: 700 1.65rem ui-monospace, monospace; }
-  .derived .surface { border-radius: max(0px, calc(var(--outer) - var(--pad) - var(--bw))); background: #bafcdb; color: #113028; }
-  figcaption { margin-top: .7rem; font-weight: 650; }
-  output { display: block; margin-top: 1.5rem; color: #bafcdb; font-family: ui-monospace, monospace; }
+  .stage { display: grid; place-items: center; min-height: 17.5rem; padding: .8rem; border: 1px solid var(--line); background: linear-gradient(153deg, #f8f6f1, #eeebe3); }
+  .shell { --outer: 48px; --pad: 14px; --bw: 2px; --width: 350px; --height: 144px; display: grid; width: min(100%, var(--width)); height: var(--height); padding: var(--pad); border: var(--bw) solid #a7a198; border-radius: var(--outer); background: #e3ded3; box-shadow: 0 2px #bdb6a9, 0 19px 24px -11px #45352555; transform: translateY(-4px); }
+  .surface { display: grid; min-width: 0; min-height: 0; place-content: center; border-radius: var(--outer); background: linear-gradient(150deg, #fffdfa, #eeeae2); box-shadow: inset 0 0 0 1px #999082; font: 550 1.45rem ui-monospace, monospace; }
+  .derived .surface { border-radius: max(0px, calc(var(--outer) - var(--pad) - var(--bw))); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; align-items: baseline; padding: .8rem 0 .7rem; font-size: .97rem; font-weight: 680; }
+  .label-data { color: var(--muted); }
+  .detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); }
+  .detail svg { display: block; width: auto; max-width: 100%; max-height: 155px; height: auto; }
+  .corner-note { color: var(--ink); padding-left: .5rem; line-height: 1.5; }
+  .equation { display: block; padding-block: .85rem; border-top: 1px solid var(--line); color: var(--ink); }
+  @media (max-width: 42rem) {
+    .stage { min-height: 0; padding: 1.25rem .6rem; }
+    .surface { min-height: 96px; font-size: .84rem; }
+    .detail { grid-template-columns: 1fr; }
+    .corner-note { padding: .15rem 0 .7rem; font-size: .72rem; }
+    .label-data { font-size: .71rem; }
+  }
+  @media (max-width: 35rem) {
+    .studies { grid-template-columns: 1fr; }
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 23rem) {
+    .stage { padding-inline: .3rem; }
+    main { padding-inline: .85rem; }
+  }
 </style>
 <main>
-  <a href="https://dodon.one/">dodon.one</a>
-  <h1>Concentric<br>border radius</h1>
-  <p>Move the sliders to see how the inset changes the inner corner.</p>
+  <header>
+    <a class="brand" href="https://dodon.one/">dodon.one</a>
+    <a class="skill" href="https://github.com/kirilldodon2-ux/concentric-border-radius">Agent Skill</a>
+  </header>
+  <section class="intro">
+    <h1>Concentric<br>border radius</h1>
+    <p>Resize the frame and change its inset. Compare the gap on the straight edge and around the corner.</p>
+  </section>
   <div class="controls">
+    <label for="width">Frame width <span id="width-value">350 px</span><input id="width" type="range" min="180" max="420" value="350"></label>
+    <label for="height">Frame height <span id="height-value">144 px</span><input id="height" type="range" min="144" max="250" value="144"></label>
+    <label for="outer">Outer radius <span id="outer-value">48 px</span><input id="outer" type="range" min="0" max="72" value="48"></label>
     <label for="padding">Padding <span id="padding-value">14 px</span><input id="padding" type="range" min="0" max="40" value="14"></label>
     <label for="border">Border <span id="border-value">2 px</span><input id="border" type="range" min="0" max="8" value="2"></label>
   </div>
   <div class="studies">
     <figure>
-      <div class="shell"><div class="surface">48 px</div></div>
-      <figcaption>Same radius</figcaption>
+      <div class="stage"><div class="shell"><div class="surface">48 px</div></div></div>
+      <figcaption>Same radius <span class="label-data">350 × 144 px</span></figcaption>
+      <div class="detail">
+        <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
+          <g transform="translate(10 10)" fill="none" stroke-width="1">
+            <path class="outer-arc" stroke="#70685c"/>
+            <path class="inner-arc" stroke="#24211e"/>
+            <path class="gap" stroke="#a13217" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <span class="corner-note"></span>
+      </div>
     </figure>
     <figure class="derived">
-      <div class="shell"><div class="surface" id="inner">32 px</div></div>
-      <figcaption>Derived radius</figcaption>
+      <div class="stage"><div class="shell"><div class="surface" id="inner">32 px</div></div></div>
+      <figcaption>Derived radius <span class="label-data">350 × 144 px</span></figcaption>
+      <div class="detail">
+        <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
+          <g transform="translate(10 10)" fill="none" stroke-width="1">
+            <path class="outer-arc" stroke="#70685c"/>
+            <path class="inner-arc" stroke="#24211e"/>
+            <path class="gap" stroke="#a13217" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <span class="corner-note"></span>
+      </div>
     </figure>
   </div>
-  <output for="padding border" id="equation">48 − 14 − 2 = 32 px</output>
+  <output class="equation" for="padding border" id="equation">48 − 14 − 2 = 32 px</output>
 </main>
 <script>
+  const width = document.querySelector('#width');
+  const height = document.querySelector('#height');
+  const outerRadius = document.querySelector('#outer');
   const padding = document.querySelector('#padding');
   const border = document.querySelector('#border');
   const shells = document.querySelectorAll('.shell');
-  const computedOuter = parseFloat(getComputedStyle(shells[0]).getPropertyValue('--outer'));
+  const labels = document.querySelectorAll('.label-data');
+  const surfaces = document.querySelectorAll('.surface');
+  const corners = [...document.querySelectorAll('.detail')].map(detail => ({
+    outerArc: detail.querySelector('.outer-arc'),
+    innerArc: detail.querySelector('.inner-arc'),
+    gap: detail.querySelector('.gap'),
+    label: detail.querySelector('.corner-note')
+  }));
+  const arc = (inset, radius) => {
+    const center = inset + radius;
+    const turn = radius ? 'A' + radius + ' ' + radius + ' 0 0 1 ' + center + ' ' + inset : '';
+    return 'M' + inset + ' 139V' + center + turn + 'H158';
+  };
 
   function update() {
+    const outer = outerRadius.valueAsNumber;
+    const w = width.valueAsNumber;
+    const h = height.valueAsNumber;
     const p = padding.valueAsNumber;
     const b = border.valueAsNumber;
-    const inner = Math.max(0, computedOuter - p - b);
+    const inset = p + b;
+    const inner = Math.max(0, outer - inset);
     for (const shell of shells) {
+      shell.style.setProperty('--width', w + 'px');
+      shell.style.setProperty('--height', h + 'px');
+      shell.style.setProperty('--outer', outer + 'px');
       shell.style.setProperty('--pad', p + 'px');
       shell.style.setProperty('--bw', b + 'px');
     }
-    const label = inner + ' px';
+    document.querySelector('#width-value').textContent = w + ' px';
+    document.querySelector('#height-value').textContent = h + ' px';
+    document.querySelector('#outer-value').textContent = outer + ' px';
     document.querySelector('#padding-value').textContent = p + ' px';
     document.querySelector('#border-value').textContent = b + ' px';
-    document.querySelector('#inner').textContent = label;
-    const subtraction = computedOuter + ' − ' + p + ' − ' + b;
-    document.querySelector('#equation').textContent = (computedOuter - p - b < 0 ? 'max(0, ' + subtraction + ')' : subtraction) + ' = ' + label;
+    const subtraction = outer + ' − ' + p + ' − ' + b;
+    document.querySelector('#equation').textContent = (inset > outer ? 'max(0, ' + subtraction + ')' : subtraction) + ' = ' + inner + ' px';
+    const diagonalOffset = 1 - Math.SQRT1_2;
+    [outer, inner].forEach((radius, index) => {
+      const corner = corners[index];
+      const { width: actualWidth, height: actualHeight } = shells[index].getBoundingClientRect();
+      // CSS proportionally reduces overlapping corners. All four corners use one circular radius.
+      const halfSide = Math.min(actualWidth, actualHeight) / 2;
+      const paintedOuter = Math.min(outer, halfSide);
+      const paintedInner = Math.min(radius, Math.max(0, halfSide - inset));
+      labels[index].textContent = Math.round(actualWidth) + ' × ' + Math.round(actualHeight) + ' px';
+      surfaces[index].textContent = (Math.round(paintedInner * 10) / 10) + ' px';
+      const start = paintedOuter * diagonalOffset;
+      const end = inset + paintedInner * diagonalOffset;
+      corner.outerArc.setAttribute('d', arc(0, paintedOuter));
+      corner.innerArc.setAttribute('d', arc(inset, paintedInner));
+      corner.gap.setAttribute('d', 'M' + start + ' ' + start + 'L' + end + ' ' + end);
+      const measured = Math.round((end - start) * Math.SQRT2 * 10) / 10;
+      corner.label.textContent = inset + ' px at edge · ' + measured + ' px at corner';
+    });
   }
 
-  padding.addEventListener('input', update);
-  border.addEventListener('input', update);
+  for (const control of [width, height, outerRadius, padding, border]) {
+    control.addEventListener('input', update);
+  }
+  window.addEventListener('resize', update);
+  update();
 </script>
-</html>

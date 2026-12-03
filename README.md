@@ -21,7 +21,7 @@ Choose the inner radius first when it is a component token, then add the padding
 
 ## Try it
 
-[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Move the padding and border sliders to compare a reused radius with a derived one. The demo has no dependencies or build step.
+[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html) on GitHub Pages. For offline use, open `demo.html` in a browser from a local checkout. Adjust the frame size, outer radius, padding, and border. The corner diagrams show how the gap changes along the straight edge and around the arc. The demo has no dependencies or build step.
 
 ## Install
 
