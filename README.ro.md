@@ -25,7 +25,7 @@ Dacă designul stabilește raza interioară, pornește de la ea și adaugă spa�
 
 Aliniază titlul, descrierea și acțiunea la aceeași margine. Stabilește separat spațiul dintre text și suprafața interioară. Verifică textele lungi, limbile scrise de la dreapta la stânga și textul mărit. [Regulile pentru text](SKILL.md#place-text-inside-the-rounded-surface)
 
-În demonstrație poți modifica dimensiunile cadrului, raza, spațierea și chenarul. Activează **Show text layout** și ajustează **Text padding**. Sub fiecare exemplu vezi dacă textul are suficient spațiu în apropierea colțului. Pentru utilizare offline, deschide `demo.html` din folderul descărcat.
+În demonstrație poți modifica dimensiunile cadrului, raza, spațierea și chenarul. Activează **Show text layout** și introdu propriul titlu, text și etichetă pentru acțiune. Ambele carduri se actualizează pe măsură ce scrii. Reglează spațiul textului cu **Text padding**. Sub fiecare exemplu vezi dacă textul are suficient spațiu în apropierea colțului. Pentru utilizare offline, deschide `demo.html` din folderul descărcat.
 
 ## Instalare
 

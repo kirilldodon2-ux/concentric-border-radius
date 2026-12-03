@@ -31,8 +31,12 @@
   .toggle input { width: auto; min-height: 0; }
   .sample-copy { min-width: 0; overflow-wrap: anywhere; }
   .sample-copy h2 { font-size: 1.05rem; line-height: 1.2; margin: 0; }
-  .sample-copy p { margin: .35rem 0 .7rem; font-size: .85rem; line-height: 1.4; }
-  .sample-copy a { display: inline-block; font-size: .8rem; font-weight: 650; color: var(--ink); }
+  .sample-copy p { margin: .35rem 0 .7rem; font-size: .85rem; line-height: 1.4; white-space: pre-wrap; }
+  .sample-copy .action-label { display: block; font-size: .8rem; font-weight: 650; color: var(--ink); }
+  .copy-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem 1rem; margin-block: 0 1.5rem; }
+  .copy-editor label { display: block; min-width: 0; }
+  .copy-editor input, .copy-editor textarea { display: block; width: 100%; margin-top: .3rem; padding: .55rem .65rem; border: 1px solid var(--line); background: #fffdfa; color: inherit; font: 1rem/1.35 system-ui, sans-serif; cursor: text; }
+  .copy-editor textarea { resize: vertical; }
   [data-copy] .shell { height: auto; min-height: var(--height); }
   [data-copy] .surface { display: block; min-height: 0; padding: var(--content-pad); font-family: inherit; }
   .clearance { margin: 0; padding-block: .45rem; color: var(--muted); font: 500 .78rem ui-monospace, monospace; }
@@ -79,9 +83,14 @@
     <label class="toggle"><input id="show-copy" type="checkbox"> Show text layout</label>
     <label for="content-pad" id="copy-control" hidden>Text padding <span id="content-pad-value">20 px</span><input id="content-pad" type="range" min="0" max="36" value="20"></label>
   </div>
+  <div class="copy-editor" id="copy-editor" hidden>
+    <label for="copy-title">Heading<input id="copy-title" type="text" dir="auto" value="Studio notes"></label>
+    <label for="copy-body">Body<textarea id="copy-body" dir="auto" rows="2">A shorter path from sketch to prototype.</textarea></label>
+    <label for="copy-action">Action label<input id="copy-action" type="text" dir="auto" value="Read the guide"></label>
+  </div>
   <div class="studies">
     <figure>
-      <div class="stage"><div class="shell"><div class="surface"><span class="radius-value">48 px</span><div class="sample-copy" hidden><h2>Studio notes</h2><p>A shorter path from sketch to prototype.</p><a href="https://github.com/kirilldodon2-ux/concentric-border-radius/blob/main/SKILL.md#place-text-inside-the-rounded-surface">Read the guide</a></div></div></div></div>
+      <div class="stage"><div class="shell"><div class="surface"><span class="radius-value">48 px</span><div class="sample-copy" dir="auto" hidden><h2 data-copy-field="title"></h2><p data-copy-field="body"></p><span class="action-label" data-copy-field="action"></span></div></div></div></div>
       <figcaption>Same radius <span class="label-data">350 × 144 px</span></figcaption>
       <div class="detail">
         <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
@@ -96,7 +105,7 @@
       <p class="clearance" hidden></p>
     </figure>
     <figure class="derived">
-      <div class="stage"><div class="shell"><div class="surface" id="inner"><span class="radius-value">32 px</span><div class="sample-copy" hidden><h2>Studio notes</h2><p>A shorter path from sketch to prototype.</p><a href="https://github.com/kirilldodon2-ux/concentric-border-radius/blob/main/SKILL.md#place-text-inside-the-rounded-surface">Read the guide</a></div></div></div></div>
+      <div class="stage"><div class="shell"><div class="surface" id="inner"><span class="radius-value">32 px</span><div class="sample-copy" dir="auto" hidden><h2 data-copy-field="title"></h2><p data-copy-field="body"></p><span class="action-label" data-copy-field="action"></span></div></div></div></div>
       <figcaption>Derived radius <span class="label-data">350 × 144 px</span></figcaption>
       <div class="detail">
         <svg viewBox="0 0 177 155" aria-hidden="true" focusable="false">
@@ -128,6 +137,11 @@
   const showCopy = document.querySelector('#show-copy');
   const copyPadding = document.querySelector('#content-pad');
   const copyControl = document.querySelector('#copy-control');
+  const copyEditor = document.querySelector('#copy-editor');
+  const copyInputs = [...copyEditor.querySelectorAll('input, textarea')].map(input => ({
+    input,
+    outputs: studies.querySelectorAll('[data-copy-field="' + input.id.slice(5) + '"]')
+  }));
   const corners = [...document.querySelectorAll('.detail')].map(detail => ({
     outerArc: detail.querySelector('.outer-arc'),
     innerArc: detail.querySelector('.inner-arc'),
@@ -152,6 +166,7 @@
     studies.toggleAttribute('data-copy', showCopy.checked);
     studies.style.setProperty('--content-pad', copyInset + 'px');
     copyControl.hidden = !showCopy.checked;
+    copyEditor.hidden = !showCopy.checked;
     document.querySelector('#content-pad-value').textContent = copyInset + ' px';
     samples.forEach((sample, index) => {
       sample.hidden = !showCopy.checked;
@@ -202,7 +217,18 @@
   for (const control of [width, height, outerRadius, padding, border, showCopy, copyPadding]) {
     control.addEventListener('input', update);
   }
+  function updateCopy() {
+    for (const { input, outputs } of copyInputs) {
+      for (const node of outputs) {
+        node.textContent = input.value;
+        node.hidden = !input.value.trim();
+      }
+    }
+    update();
+  }
+
+  for (const { input } of copyInputs) input.addEventListener('input', updateCopy);
   window.addEventListener('resize', update);
   showCopy.checked = new URLSearchParams(location.search).get('text') === '1';
-  update();
+  updateCopy();
 </script>
