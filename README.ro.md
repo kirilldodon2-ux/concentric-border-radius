@@ -29,11 +29,20 @@ Aliniază titlul, descrierea și acțiunea la aceeași margine. Stabilește sepa
 
 ## Verificarea unei componente
 
-Rulează [verificarea în browser](assets/corner-checks.md#browser-audit) sau încearcă una dintre [cele patru sarcini de evaluare](assets/evals.md). [Exemplul cu proprietăți logice](assets/corner-checks.md#logical-corners) arată cum se inversează colțurile în RTL.
+Rulează [verificarea în browser](assets/corner-checks.md#browser-audit) sau încearcă [sarcinile de evaluare](assets/evals.md): patru în care skillul trebuie folosit și trei în care nu. Verificarea are propriile [teste în browser](tests/index.html): pornește un server local în rădăcina depozitului și deschide `tests/`. [Exemplul cu proprietăți logice](assets/corner-checks.md#logical-corners) arată cum se inversează colțurile în RTL.
 
 ## Instalare
 
-Copiază folderul `concentric-border-radius` în directorul de skilluri al agentului tău. Calea depinde de client și de locul în care vrei să fie disponibil skillul. [Formatul Agent Skills](https://agentskills.io/specification)
+Instalează versiunea fixată în folderul de skilluri al proiectului, din rădăcina depozitului:
+
+```sh
+mkdir -p .agents/skills
+git clone --branch v1.2.0 --depth 1 \
+  https://github.com/kirilldodon2-ux/concentric-border-radius.git \
+  .agents/skills/concentric-border-radius
+```
+
+Sau copiază folderul `concentric-border-radius` în directorul de skilluri al agentului tău. Calea depinde de client și de locul în care vrei să fie disponibil skillul. [Formatul Agent Skills](https://agentskills.io/specification)
 
 Dacă depozitul păstrează skillurile în `.agents/skills/`, iar Claude Code le citește din `.claude/skills/`, creează legătura din rădăcina depozitului.
 
@@ -41,5 +50,9 @@ Dacă depozitul păstrează skillurile în `.agents/skills/`, iar Claude Code le
 mkdir -p .claude/skills
 ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-border-radius
 ```
+
+## Licență
+
+[MIT](LICENSE) pentru skill, scripturi, demo și documentație. Condițiile pentru coperți sunt în [assets/README.md](assets/README.md).
 
 [Geometria CSS](https://www.w3.org/TR/css-backgrounds-3/#corner-shaping) · [Tailwind](https://tailwindcss.com/docs/border-radius) · [Colțurile concentrice în SwiftUI](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric)

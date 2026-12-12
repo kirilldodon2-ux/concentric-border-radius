@@ -33,11 +33,20 @@ SwiftUI exposes a [concentric corner style](https://developer.apple.com/document
 
 ## Review a component
 
-Run the [read-only browser audit](assets/corner-checks.md#browser-audit) or try the [four evaluation prompts](assets/evals.md). The [logical corners example](assets/corner-checks.md#logical-corners) shows how the larger corners mirror in RTL.
+Run the [read-only browser audit](assets/corner-checks.md#browser-audit) or try the [evaluation prompts](assets/evals.md): four that should use the skill and three that should not. The audit has its own [browser tests](tests/index.html); serve the repository root locally and open `tests/`. The [logical corners example](assets/corner-checks.md#logical-corners) shows how the larger corners mirror in RTL.
 
 ## Install
 
-Copy this whole folder to the skills directory configured in your agent. The folder name is `concentric-border-radius`. Use the client's repository or user scope according to where you want it available. Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot and Windsurf may differ in discovery path and version support. The skill uses the [Agent Skills format](https://agentskills.io/specification).
+Install the pinned release into the project's skills folder from the repository root:
+
+```sh
+mkdir -p .agents/skills
+git clone --branch v1.2.0 --depth 1 \
+  https://github.com/kirilldodon2-ux/concentric-border-radius.git \
+  .agents/skills/concentric-border-radius
+```
+
+Or copy this whole folder to the skills directory configured in your agent. The folder name is `concentric-border-radius`. Use the client's repository or user scope according to where you want it available. Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot and Windsurf may differ in discovery path and version support. The skill uses the [Agent Skills format](https://agentskills.io/specification).
 
 For a repository with the canonical copy in `.agents/skills/` and a Claude client that reads `.claude/skills/`, run from the repository root:
 
@@ -49,6 +58,10 @@ ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-bo
 For project rules in `AGENTS.md` or `CLAUDE.md`:
 
 > Use the concentric-border-radius skill when styling or reviewing tightly nested rounded surfaces. For uniform insets, derive the inner radius from the outer radius, padding, and parent border width.
+
+## License
+
+[MIT](LICENSE) for the skill, scripts, demo and documentation. See [assets/README.md](assets/README.md) for the cover images.
 
 ## References
 

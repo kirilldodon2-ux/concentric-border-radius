@@ -29,11 +29,20 @@ R_inner = max(0, R_outer − padding − border)
 
 ## Проверка компонента
 
-Запусти [браузерную проверку](assets/corner-checks.md#browser-audit) или возьми одну из [четырёх тестовых задач](assets/evals.md). [Пример логических углов](assets/corner-checks.md#logical-corners) показывает, как скругления зеркалятся в RTL.
+Запусти [браузерную проверку](assets/corner-checks.md#browser-audit) или возьми [тестовые задачи](assets/evals.md): четыре, где скилл нужен, и три, где нет. У самой проверки есть [браузерные тесты](tests/index.html): запусти локальный сервер в корне репозитория и открой `tests/`. [Пример логических углов](assets/corner-checks.md#logical-corners) показывает, как скругления зеркалятся в RTL.
 
 ## Установка
 
-Скопируй папку `concentric-border-radius` в каталог скиллов своего агента. Путь зависит от клиента и нужной области установки. [Формат Agent Skills](https://agentskills.io/specification)
+Установи закреплённый релиз в папку скиллов проекта из корня репозитория:
+
+```sh
+mkdir -p .agents/skills
+git clone --branch v1.2.0 --depth 1 \
+  https://github.com/kirilldodon2-ux/concentric-border-radius.git \
+  .agents/skills/concentric-border-radius
+```
+
+Или скопируй папку `concentric-border-radius` в каталог скиллов своего агента. Путь зависит от клиента и нужной области установки. [Формат Agent Skills](https://agentskills.io/specification)
 
 Если репозиторий хранит скиллы в `.agents/skills/`, а Claude Code читает `.claude/skills/`, создай ссылку из корня репозитория.
 
@@ -41,5 +50,9 @@ R_inner = max(0, R_outer − padding − border)
 mkdir -p .claude/skills
 ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-border-radius
 ```
+
+## Лицензия
+
+[MIT](LICENSE) для скилла, скриптов, демо и документации. Условия для обложек — в [assets/README.md](assets/README.md).
 
 [Геометрия CSS](https://www.w3.org/TR/css-backgrounds-3/#corner-shaping) · [Tailwind](https://tailwindcss.com/docs/border-radius) · [Концентрические углы в SwiftUI](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric)

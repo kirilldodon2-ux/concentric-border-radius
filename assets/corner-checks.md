@@ -34,6 +34,8 @@ The check reads rendered border-box positions and compares adjacent parent and c
 
 ## Native corner shapes
 
+Status as recorded on 3 December 2026. Support changes quickly, so recheck the linked sources before relying on it.
+
 Check target browser support with `@supports (corner-shape: squircle)` and inspect the curved edge at actual size. Chrome shipped corner shaping in 139. WebKit documents implementation fixes in Safari Technology Preview, while MDN's compatibility data lists Safari 27.3 and Firefox preview. Firefox's implementation tracker records a Nightly-only rollout. Keep a plain `border-radius` fallback for target builds without support.
 
 [CSS Borders Level 4](https://drafts.csswg.org/css-borders-4/#corner-shaping) · [Chrome 139](https://developer.chrome.com/release-notes/139) · [WebKit](https://webkit.org/blog/18357/release-notes-for-safari-technology-preview-253/) · [Browser compatibility data](https://github.com/mdn/browser-compat-data/blob/main/css/properties/corner-shape.json) · [Firefox Nightly](https://bugzilla.mozilla.org/show_bug.cgi?id=2070927)
