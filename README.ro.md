@@ -8,7 +8,7 @@ Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
 **[Deschide demonstrația](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Citește skillul în engleză](SKILL.md) · [Vezi schema](assets/corner-geometry.svg)
 
-![Trei plăci rotunjite din sticlă și ceramică, pe un fundal deschis](assets/prism-cover.jpg)
+![Trei straturi rotunjite imbricate, 64, 48 și 35 px; arce coral pe colțuri cu un centru comun](assets/cover.png)
 
 Un cadru cu raza de 48 px, spațiere interioară de 14 px și chenar de 2 px are nevoie de o rază interioară de 32 px. Scădem întregul decalaj de 16 px, astfel încât arcele să aibă același centru.
 

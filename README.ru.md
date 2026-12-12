@@ -8,7 +8,7 @@ Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
 **[Открыть демо](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Читать скилл на английском](SKILL.md) · [Посмотреть схему](assets/corner-geometry.svg)
 
-![Три скруглённых слоя стекла и керамики на светлом фоне](assets/prism-cover.jpg)
+![Три вложенных скруглённых слоя, 64, 48 и 35 px; коралловые дуги на углах с общим центром](assets/cover.png)
 
 У рамки радиус 48 px, внутренний отступ 14 px и граница 2 px. Вычитаем весь зазор в 16 px и получаем 32 px для внутреннего угла. Так у дуг остаётся общий центр.
 

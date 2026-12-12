@@ -8,7 +8,7 @@ Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
 **[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Read the skill](SKILL.md) · [Inspect the geometry](assets/corner-geometry.svg)
 
-![Concentric Border Radius. Three rounded glass and ceramic plates float in a warm-white studio.](assets/prism-cover.jpg)
+![Concentric Border Radius. Three nested rounded layers, 64, 48 and 35 px, with coral arcs tracing corners that share one centre.](assets/cover.png)
 
 ![Side-by-side corner geometry. Equal radii move the child’s center inward. A child radius reduced by the inset shares the shell’s center.](assets/corner-geometry.svg)
 
