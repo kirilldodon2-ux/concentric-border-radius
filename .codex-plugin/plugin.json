@@ -1,0 +1,35 @@
+{
+  "name": "concentric-border-radius",
+  "version": "1.3.0",
+  "description": "Derive border radii for nested rounded surfaces so their corners share one centre, and place text inside them.",
+  "author": {
+    "name": "Kirill Dodon",
+    "url": "https://dodon.one"
+  },
+  "homepage": "https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html",
+  "repository": "https://github.com/kirilldodon2-ux/concentric-border-radius",
+  "license": "MIT",
+  "keywords": [
+    "border-radius",
+    "rounded-corners",
+    "css",
+    "tailwind",
+    "ui-design",
+    "design-engineering",
+    "web-design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Concentric Border Radius",
+    "shortDescription": "Nested rounded corners that share one centre",
+    "longDescription": "Derive border radii for nested rounded surfaces so their corners share one centre, and place text inside them.",
+    "developerName": "Kirill Dodon",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html",
+    "defaultPrompt": [
+      "Check the nested rounded corners on this page and fix the ones that do not share a centre.",
+      "Build this card with a rounded image inside a rounded frame. Derive the radii from our tokens."
+    ]
+  }
+}

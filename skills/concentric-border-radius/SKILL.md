@@ -2,6 +2,10 @@
 name: concentric-border-radius
 description: Derive concentric border radii for nested rounded UI surfaces and place text inside them. Use when building or reviewing a rounded child inside a rounded shell, or aligning titles, copy, labels and actions in such frames, in CSS, Tailwind, React, Vue or Astro. Do not use for a single rounded element with nothing nested, or for choosing radii of standalone icons, chips and avatars.
 license: MIT
+metadata:
+  author: Kirill Dodon
+  version: "1.3.0"
+  homepage: https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html
 ---
 
 # Concentric Border Radius
@@ -54,10 +58,10 @@ Treat the inset between shapes and the padding around text as separate decisions
 
 ## Verify the result
 
-Run the read-only [browser audit](assets/check-corners.js) to flag candidate mismatches between adjacent corners. Use the [audit instructions](assets/corner-checks.md#browser-audit) to scope and interpret the results. If you change the audit script, run [tests/index.html](tests/index.html) through a local server; its title reads PASS.
+Run the read-only [browser audit](assets/check-corners.js) to flag candidate mismatches between adjacent corners. Use the [audit instructions](assets/corner-checks.md#browser-audit) to scope and interpret the results. If you change the audit script, run the [browser tests](https://github.com/kirilldodon2-ux/concentric-border-radius/blob/main/tests/index.html) from the repository; the title reads PASS.
 
 Check the normal and tightest sizes, including responsive padding changes. Compare the gap on both straight edges and around the arc. On media, glass, or dark surfaces, inspect clipping and antialiasing at the actual component scale. Keep established tokens and unrelated layout intact.
 
 SwiftUI’s [concentric corner style](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric) applies the same inset principle to supported container shapes. In native code, prefer resolving the shape from the container rather than transferring web pixel values. Continuous corner profiles can differ from CSS circular arcs.
 
-For a visual reference, see the [corner diagram](assets/corner-geometry.svg) and [interactive comparison](demo.html).
+For a visual reference, see the [corner diagram](assets/corner-geometry.svg) and [interactive comparison](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html).

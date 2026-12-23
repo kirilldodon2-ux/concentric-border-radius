@@ -6,7 +6,7 @@
 
 Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
-**[Deschide demonstrația](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Citește skillul în engleză](SKILL.md) · [Vezi schema](assets/corner-geometry.svg)
+**[Deschide demonstrația](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Citește skillul în engleză](skills/concentric-border-radius/SKILL.md) · [Vezi schema](skills/concentric-border-radius/assets/corner-geometry.svg)
 
 ![Trei straturi rotunjite imbricate, 64, 48 și 35 px; arce coral pe colțuri cu un centru comun](assets/cover.png)
 
@@ -19,37 +19,34 @@ R_inner = max(0, R_outer − padding − border)
 
 Dacă designul stabilește raza interioară, pornește de la ea și adaugă spațierea și grosimea chenarului. Repetă calculul pentru fiecare nivel de imbricare.
 
-![Razele egale au centre diferite, iar raza interioară calculată păstrează centrul comun](assets/corner-geometry.svg)
+![Razele egale au centre diferite, iar raza interioară calculată păstrează centrul comun](skills/concentric-border-radius/assets/corner-geometry.svg)
 
 ## Textul în interiorul cadrului
 
-Aliniază titlul, descrierea și acțiunea la aceeași margine. Stabilește separat spațiul dintre text și suprafața interioară. Verifică textele lungi, limbile scrise de la dreapta la stânga și textul mărit. [Regulile pentru text](SKILL.md#place-text-inside-the-rounded-surface)
+Aliniază titlul, descrierea și acțiunea la aceeași margine. Stabilește separat spațiul dintre text și suprafața interioară. Verifică textele lungi, limbile scrise de la dreapta la stânga și textul mărit. [Regulile pentru text](skills/concentric-border-radius/SKILL.md#place-text-inside-the-rounded-surface)
 
 În demonstrație poți modifica dimensiunile cadrului, raza, spațierea și chenarul. Activează **Show text layout** și introdu propriul titlu, text și etichetă pentru acțiune. Ambele carduri se actualizează pe măsură ce scrii. Reglează spațiul textului cu **Text padding**. Sub fiecare exemplu vezi dacă textul are suficient spațiu în apropierea colțului. Pentru utilizare offline, deschide `demo.html` din folderul descărcat.
 
 ## Verificarea unei componente
 
-Rulează [verificarea în browser](assets/corner-checks.md#browser-audit) sau încearcă [sarcinile de evaluare](assets/evals.md): patru în care skillul trebuie folosit și trei în care nu. Verificarea are propriile [teste în browser](tests/index.html): pornește un server local în rădăcina depozitului și deschide `tests/`. [Exemplul cu proprietăți logice](assets/corner-checks.md#logical-corners) arată cum se inversează colțurile în RTL.
+Rulează [verificarea în browser](skills/concentric-border-radius/assets/corner-checks.md#browser-audit) sau încearcă [sarcinile de evaluare](assets/evals.md): patru în care skillul trebuie folosit și trei în care nu. Verificarea are propriile [teste în browser](tests/index.html): pornește un server local în rădăcina depozitului și deschide `tests/`. [Exemplul cu proprietăți logice](skills/concentric-border-radius/assets/corner-checks.md#logical-corners) arată cum se inversează colțurile în RTL.
 
 ## Instalare
 
-Instalează versiunea fixată în folderul de skilluri al proiectului, din rădăcina depozitului:
-
 ```sh
-mkdir -p .agents/skills
-git clone --branch v1.2.0 --depth 1 \
-  https://github.com/kirilldodon2-ux/concentric-border-radius.git \
-  .agents/skills/concentric-border-radius
+npx skills add kirilldodon2-ux/concentric-border-radius
 ```
 
-Sau copiază folderul `concentric-border-radius` în directorul de skilluri al agentului tău. Calea depinde de client și de locul în care vrei să fie disponibil skillul. [Formatul Agent Skills](https://agentskills.io/specification)
+Ai nevoie de Node 22. Comanda te întreabă pentru ce agenți instalezi skillul: Claude Code, Codex, Cursor sau alții.
 
-Dacă depozitul păstrează skillurile în `.agents/skills/`, iar Claude Code le citește din `.claude/skills/`, creează legătura din rădăcina depozitului.
+Plugin pentru Claude Code:
 
-```sh
-mkdir -p .claude/skills
-ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-border-radius
 ```
+/plugin marketplace add kirilldodon2-ux/concentric-border-radius
+/plugin install concentric-border-radius@concentric-border-radius
+```
+
+Poți instala și manual: copiază folderul [skills/concentric-border-radius](skills/concentric-border-radius) în `.claude/skills/` pentru Claude Code sau în `.agents/skills/` pentru Codex și Cursor. Unui model local dă-i să citească `SKILL.md`.
 
 ## Licență
 

@@ -2,15 +2,52 @@
 
 **English** · [Русский](README.ru.md) · [Română](README.ro.md)
 
-**An Agent Skill for rounded surfaces that fit together.**
+**Rounded surfaces that fit together.** A skill for Claude Code, Codex, Cursor and other AI agents.
 
 Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
-**[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Read the skill](SKILL.md) · [Inspect the geometry](assets/corner-geometry.svg)
+**[Try the live demo](https://kirilldodon2-ux.github.io/concentric-border-radius/demo.html)** · [Read the skill](skills/concentric-border-radius/SKILL.md) · [Inspect the geometry](skills/concentric-border-radius/assets/corner-geometry.svg)
 
 ![Concentric Border Radius. Three nested rounded layers, 64, 48 and 35 px, with coral arcs tracing corners that share one centre.](assets/cover.png)
 
-![Side-by-side corner geometry. Equal radii move the child’s center inward. A child radius reduced by the inset shares the shell’s center.](assets/corner-geometry.svg)
+![Side-by-side corner geometry. Equal radii move the child’s center inward. A child radius reduced by the inset shares the shell’s center.](skills/concentric-border-radius/assets/corner-geometry.svg)
+
+## Install
+
+```sh
+npx skills add kirilldodon2-ux/concentric-border-radius
+```
+
+It needs Node 22 and asks which of your agents should get the skill. Then ask your agent:
+
+> Check the nested rounded corners on this page and fix the ones that do not share a centre.
+
+> Build this card with a rounded image inside a rounded frame. Derive the radii from our tokens.
+
+<details>
+<summary>Install without npx: Claude Code plugin, by hand, local models</summary>
+
+**Claude Code plugin**
+
+```
+/plugin marketplace add kirilldodon2-ux/concentric-border-radius
+/plugin install concentric-border-radius@concentric-border-radius
+```
+
+**By hand.** Copy the [skills/concentric-border-radius](skills/concentric-border-radius) folder into your project:
+
+| Agent | Where |
+| --- | --- |
+| Claude Code | `.claude/skills/concentric-border-radius/` |
+| Codex | `.agents/skills/concentric-border-radius/` |
+| Cursor | `.agents/skills/concentric-border-radius/` or `.cursor/skills/concentric-border-radius/` |
+| Claude app | add `concentric-border-radius.zip` from the [latest release](https://github.com/kirilldodon2-ux/concentric-border-radius/releases/latest) in the skills settings |
+| Other agents with skills | the folder named in their documentation |
+| Local models and anything else | anywhere, then say "Read concentric-border-radius/SKILL.md and follow it" |
+
+</details>
+
+## The rule
 
 A 48 px shell with 14 px of padding and a 2 px border needs a 32 px inner radius. Subtract the entire 16 px inset so the arcs share a center.
 
@@ -23,7 +60,7 @@ Choose the inner radius first when it is a component token, then add the padding
 
 ## Text inside the frame
 
-Use one logical alignment rail for headings, copy, and actions. Set text padding independently of the inset between surfaces. Check long copy, RTL layouts, and large corners. The [skill](SKILL.md#place-text-inside-the-rounded-surface) includes a geometric clearance check for circular corners.
+Use one logical alignment rail for headings, copy, and actions. Set text padding independently of the inset between surfaces. Check long copy, RTL layouts, and large corners. The [skill](skills/concentric-border-radius/SKILL.md#place-text-inside-the-rounded-surface) includes a geometric clearance check for circular corners.
 
 SwiftUI exposes a [concentric corner style](https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric) that uses the same inset principle.
 
@@ -33,27 +70,9 @@ SwiftUI exposes a [concentric corner style](https://developer.apple.com/document
 
 ## Review a component
 
-Run the [read-only browser audit](assets/corner-checks.md#browser-audit) or try the [evaluation prompts](assets/evals.md): four that should use the skill and three that should not. The audit has its own [browser tests](tests/index.html); serve the repository root locally and open `tests/`. The [logical corners example](assets/corner-checks.md#logical-corners) shows how the larger corners mirror in RTL.
+Run the [read-only browser audit](skills/concentric-border-radius/assets/corner-checks.md#browser-audit) or try the [evaluation prompts](assets/evals.md): four that should use the skill and three that should not. The audit has its own [browser tests](tests/index.html); serve the repository root locally and open `tests/`. The [logical corners example](skills/concentric-border-radius/assets/corner-checks.md#logical-corners) shows how the larger corners mirror in RTL.
 
-## Install
-
-Install the pinned release into the project's skills folder from the repository root:
-
-```sh
-mkdir -p .agents/skills
-git clone --branch v1.2.0 --depth 1 \
-  https://github.com/kirilldodon2-ux/concentric-border-radius.git \
-  .agents/skills/concentric-border-radius
-```
-
-Or copy this whole folder to the skills directory configured in your agent. The folder name is `concentric-border-radius`. Use the client's repository or user scope according to where you want it available. Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot and Windsurf may differ in discovery path and version support. The skill uses the [Agent Skills format](https://agentskills.io/specification).
-
-For a repository with the canonical copy in `.agents/skills/` and a Claude client that reads `.claude/skills/`, run from the repository root:
-
-```sh
-mkdir -p .claude/skills
-ln -s ../../.agents/skills/concentric-border-radius .claude/skills/concentric-border-radius
-```
+## Project rules
 
 For project rules in `AGENTS.md` or `CLAUDE.md`:
 

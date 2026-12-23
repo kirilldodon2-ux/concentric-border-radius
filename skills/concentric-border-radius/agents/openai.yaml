@@ -1,0 +1,7 @@
+interface:
+  display_name: "Concentric Border Radius"
+  short_description: "Nested rounded corners that share one centre"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#24272b"
+  default_prompt: "Use $concentric-border-radius: check the nested rounded corners on this page and fix the ones that do not share a centre."

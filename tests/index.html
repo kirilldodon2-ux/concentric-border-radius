@@ -38,7 +38,7 @@
   <script type="module">
     const log = document.getElementById('log');
     let failed = 0;
-    const code = await (await fetch('../assets/check-corners.js')).text();
+    const code = await (await fetch('../skills/concentric-border-radius/assets/check-corners.js')).text();
     console.table = () => {};
     const findings = (0, eval)(code);
     const flagged = id => findings.filter(f => f.child === '#' + id);
