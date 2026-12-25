@@ -37,7 +37,7 @@ Rulează [verificarea în browser](skills/concentric-border-radius/assets/corner
 npx skills add kirilldodon2-ux/concentric-border-radius
 ```
 
-Ai nevoie de Node 22. Comanda te întreabă pentru ce agenți instalezi skillul: Claude Code, Codex, Cursor sau alții.
+Ai nevoie de Node 22. Comanda te întreabă pentru ce agenți instalezi skillul: Claude Code, Codex, Cursor, Antigravity, Copilot, Gemini CLI sau alții.
 
 Plugin pentru Claude Code:
 
@@ -46,7 +46,7 @@ Plugin pentru Claude Code:
 /plugin install concentric-border-radius@concentric-border-radius
 ```
 
-Poți instala și manual: copiază folderul [skills/concentric-border-radius](skills/concentric-border-radius) în `.claude/skills/` pentru Claude Code sau în `.agents/skills/` pentru Codex și Cursor. Unui model local dă-i să citească `SKILL.md`.
+Poți instala și manual: copiază folderul [skills/concentric-border-radius](skills/concentric-border-radius) în `.claude/skills/` pentru Claude Code sau în `.agents/skills/` pentru Codex, Cursor, Antigravity, GitHub Copilot, Gemini CLI, OpenCode și Windsurf. Unui model local dă-i să citească `SKILL.md`.
 
 ## Licență
 

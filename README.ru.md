@@ -37,7 +37,7 @@ R_inner = max(0, R_outer − padding − border)
 npx skills add kirilldodon2-ux/concentric-border-radius
 ```
 
-Нужен Node 22. Команда спросит, каким агентам поставить скилл: Claude Code, Codex, Cursor или другим.
+Нужен Node 22. Команда спросит, каким агентам поставить скилл: Claude Code, Codex, Cursor, Antigravity, Copilot, Gemini CLI или другим.
 
 Плагин для Claude Code:
 
@@ -46,7 +46,7 @@ npx skills add kirilldodon2-ux/concentric-border-radius
 /plugin install concentric-border-radius@concentric-border-radius
 ```
 
-Можно и вручную: скопируй папку [skills/concentric-border-radius](skills/concentric-border-radius) в `.claude/skills/` для Claude Code или в `.agents/skills/` для Codex и Cursor. Локальной модели просто дай прочитать `SKILL.md`.
+Можно и вручную: скопируй папку [skills/concentric-border-radius](skills/concentric-border-radius) в `.claude/skills/` для Claude Code или в `.agents/skills/` для Codex, Cursor, Antigravity, GitHub Copilot, Gemini CLI, OpenCode и Windsurf. Локальной модели просто дай прочитать `SKILL.md`.
 
 ## Лицензия
 

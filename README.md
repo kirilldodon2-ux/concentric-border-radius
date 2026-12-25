@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md) · [Română](README.ro.md)
 
-**Rounded surfaces that fit together.** A skill for Claude Code, Codex, Cursor and other AI agents.
+**Rounded surfaces that fit together.** A skill for Claude Code, Codex, Cursor, Antigravity, Copilot, Gemini CLI and other AI agents.
 
 Career Lab / Project.one / [dodon.one](https://dodon.one/)
 
@@ -41,6 +41,7 @@ It needs Node 22 and asks which of your agents should get the skill. Then ask yo
 | Claude Code | `.claude/skills/concentric-border-radius/` |
 | Codex | `.agents/skills/concentric-border-radius/` |
 | Cursor | `.agents/skills/concentric-border-radius/` or `.cursor/skills/concentric-border-radius/` |
+| Antigravity, GitHub Copilot, Gemini CLI, OpenCode, Windsurf | `.agents/skills/concentric-border-radius/` |
 | Claude app | add `concentric-border-radius.zip` from the [latest release](https://github.com/kirilldodon2-ux/concentric-border-radius/releases/latest) in the skills settings |
 | Other agents with skills | the folder named in their documentation |
 | Local models and anything else | anywhere, then say "Read concentric-border-radius/SKILL.md and follow it" |
